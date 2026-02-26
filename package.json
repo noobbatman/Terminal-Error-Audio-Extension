@@ -1,0 +1,63 @@
+{
+  "name": "terminal-error-sound",
+  "displayName": "Jew Jew Jew Terminal Error Audio Extension",
+  "description": "Plays a sound (audio.mp3) when any terminal command fails with a non-zero exit code.",
+  "version": "0.0.1",
+  "publisher": "IstiakMahmud",
+  "license": "MIT",
+  "icon": "images/image.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/noobbatman/terminal-error-sound"
+  },
+  "engines": {
+    "vscode": "^1.93.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "terminal",
+    "error",
+    "sound",
+    "audio",
+    "notification"
+  ],
+  "galleryBanner": {
+    "color": "#1e1e1e",
+    "theme": "dark"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "terminalErrorSound.toggle",
+        "title": "Terminal Error Sound: Toggle On/Off"
+      }
+    ],
+    "configuration": {
+      "title": "Terminal Error Sound",
+      "properties": {
+        "terminalErrorSound.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable or disable the error sound."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.93.0",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {}
+}

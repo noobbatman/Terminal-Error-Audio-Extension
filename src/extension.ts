@@ -79,7 +79,7 @@ function playErrorSound(extensionPath: string): void {
 
 // Debounce so we don't blast the sound for every failed command
 let lastPlayedAt = 0;
-const DEBOUNCE_MS = 5000; // 5-second cooldown
+const DEBOUNCE_MS = 800; // 800ms cooldown — just enough to deduplicate, not skip real errors
 
 export function activate(context: vscode.ExtensionContext): void {
   console.log("[Terminal Error Sound] Extension activated");

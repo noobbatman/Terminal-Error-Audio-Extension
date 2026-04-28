@@ -69,6 +69,33 @@ To find the install directory:
 - Cross-platform audio playback (Windows, macOS, Linux)
 - Toggle command and settings support
 
+## About this project
+
+**Sole developer** — I designed, built, and published this extension to the
+VS Code Marketplace independently.
+
+**What I implemented:**
+- Hooked into VS Code's Shell Integration API to listen for terminal
+  process exit codes without patching the shell
+- Detects any non-zero exit code (errors, failed tests, compile failures)
+  across all integrated terminal instances simultaneously
+- Cross-platform audio playback: PowerShell on Windows, `afplay` on macOS,
+  `mpv`/`ffplay` on Linux — with a clean factory pattern per OS
+- 5-second debounce to prevent sound spam during rapid sequential failures
+- Toggle command registered in the Command Palette for quick on/off
+- Published to the VS Code Marketplace with version badges and install
+  count tracking
+
+**What I learnt:**
+- VS Code Extension API — how the extension host, activation events,
+  and contribution points work
+- Shell Integration API — how VS Code tracks terminal exit codes without
+  spawning or modifying shell processes
+- TypeScript module structure for a VS Code extension (package.json
+  contributes schema, tsconfig, .vscodeignore)
+- Cross-platform process spawning in Node.js (`child_process.spawn`)
+- Publishing to the VS Code Marketplace using `vsce` and a publisher account
+
 ## License
 
 [MIT](LICENSE)
